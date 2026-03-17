@@ -33,6 +33,16 @@ return {
       { "<leader>tt", "<cmd>ToggleTerm direction=float<cr>", desc = "Floating" },
       { "<leader>th", "<cmd>ToggleTerm direction=horizontal<cr>", desc = "Horizontal" },
       { "<leader>tv", "<cmd>ToggleTerm direction=vertical size=80<cr>", desc = "Vertical" },
+      { "<leader>ts", "<cmd>TermSelect<cr>", desc = "Select" },
+      {
+        "<leader>tn",
+        function()
+          local Terminal = require("toggleterm.terminal").Terminal
+          local term = Terminal:new({ direction = "float" })
+          term:toggle()
+        end,
+        desc = "New",
+      },
     },
   },
 }
